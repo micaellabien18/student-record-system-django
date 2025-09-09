@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block page_title %}Record{% endblock %}
+{% block breadcrumb %}Record{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" type="text/css" href="{% static 'assets/css/record.css' %}">
+
+<form class="form-horizontal form-material mx-2" method="POST" id="myform" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row">
+        <div class="col-lg-4 col-xlg-3 col-md-5">
+            <div class="card">
+                <div class="card-body">
+                    <center class="mt-1">
+                        <div class="circular-image-container">
+                            <img src="{{ student_record.photo.url }}" class="img-circle"width="150" />
+                        </div>
+                        <h4 class="card-title mt-2">{{ student_record.first_name }} {{ student_record.last_name }}</h4>
+                        <h6 class="card-subtitle">{{ student_record.email }}</h6>
+                        <a href="{% url 'qrcode' student_record.id %}">
+                            <div id="qrcode" class="text-center mt-1">Generate QR Code</div>
+                        </a>                                         
+                    </center>
+                </div>
+            </div>
+
+            <div class="card mt-n5">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="col-md-12">Registration Date</label>
+                        <font class="font-medium">{{ student_record.registered }}</font>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Email</label>
+                        <font class="font-medium">{{ student_record.email }}</font>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Phone Number</label>
+                        <div class="col-md-12">
+                            <font class="font-medium">{{ student_record.phone }}</font>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Gender</label>
+                        <div class="col-md-12">
+                            <font class="font-medium">{{ student_record.gender }}</font>
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-12">Birth Date</label>
+                        <div class="col-md-12">
+                            <font class="font-medium">{{ student_record.birthday }}</font>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8 col-xlg-9 col-md-7">
+            <div class="card">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="col-md-12">First Name</label>
+                        <div class="col-md-12">
+                            <font class="font-medium">{{ student_record.first_name }}</font>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Last Name</label>
+                        <div class="col-md-12">
+                            <font class="font-medium">{{ student_record.last_name }}</font>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Course</label>
+                        <div class="col-md-12">
+                            <font class="font-medium">{{ student_record.course }}</font>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Section</label>
+                        <div class="col-md-12">
+                            <font class="font-medium">{{ student_record.section }}</font>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Semester</label>
+                        <div class="col-md-12">
+                            <font class="font-medium">{{ student_record.semester }}</font>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Year Level</label>
+                        <div class="col-md-12">
+                            <font class="font-medium">{{ student_record.grade }}</font>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Home Address</label>
+                        <div class="col-md-12">
+                            <font class="font-medium">{{ student_record.address }}</font>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Parent/Guardian Name</label>
+                        <div class="col-md-12">
+                            <font class="font-medium">{{ student_record.guardian_name }}</font>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Parent/Guardian Number</label>
+                        <div class="col-md-12">
+                            <font class="font-medium">{{ student_record.guardian_phone }}</font>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 mt-4">
+                        <a href="{% url 'students' %}" class="btn btn-secondary custom-btn">Back</a>
+                        <a href="{% url 'delete' student_record.id %}" class="btn btn-danger custom-btn">Delete</a>
+                        <a href="{% url 'update' student_record.id %}" class="btn btn-secondary custom-btn">Update</a>
+                        <a href="{% url 'pdf' student_record.id %}" class="btn btn-primary custom-btn" target="_blank">Generate Report</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+{% endblock %}

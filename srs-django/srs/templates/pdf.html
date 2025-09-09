@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>Fourm University Student Report</title>
+</head>
+
+<body>
+  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr> <td colspan="2">&nbsp;</td> </tr>
+    <tr> <td colspan="2">&nbsp;</td> </tr>
+
+    <tr>
+      <td colspan="2"><table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+          <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+              <td align="center" style="font-family:Verdana, Geneva, sans-serif; font-weight:600; font-size:20px;">Fourm University</td>
+            </tr>
+
+            <tr>
+              <td align="center" style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:14px;">General Santos Avenue, Central Bicutan,<br>Taguig City, Metro Manila 1632</td>
+            </tr>
+
+            <tr>
+              <td align="center" style="font-family:Verdana, Geneva, sans-serif; font-weight:300; font-size:13px;">+63 (456) 356 2467</td>
+            </tr>
+
+            <tr> <td>&nbsp;</td> </tr>
+            <tr> <td>&nbsp;</td> </tr>
+            <tr> <td>&nbsp;</td> </tr>
+
+            <tr>
+              <td align="center" style="font-family:Verdana, Geneva, sans-serif; font-weight:600; font-size:18px;"><u>Student's Report</u></td>
+            </tr>
+
+            <tr> <td>&nbsp;</td> </tr>
+            <tr> <td>&nbsp;</td> </tr> 
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:500; font-size:16px;  border-bottom: 1px solid #ccc; border-top: 1px solid #ccc; padding-top: 5px; text-indent: 10px;" >Personal Information</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-top: 7px; padding-bottom: 3px; text-indent: 15px;"><b>Student's Name:</b> {{ student_record.first_name }} {{ student_record.last_name }}</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-bottom: 3px; text-indent: 15px;"><b>Birth Date:</b> {{ student_record.birthday }}</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-bottom: 3px; text-indent: 15px;"><b>Gender:</b> {{ student_record.gender }}</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-bottom: 3px; text-indent: 15px;"><b>Email:</b> {{ student_record.email }}</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-bottom: 3px; text-indent: 15px;"><b>Phone Number:</b> {{ student_record.phone }}</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-bottom: 3px; text-indent: 15px;"><b>Home Address:</b> {{ student_record.address }}</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-bottom: 3px; text-indent: 15px;"><b>Parent/Guardian Name:</b> {{ student_record.guardian_name }}</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-bottom: 3px; text-indent: 15px;"><b>Parent/Guardian Number:</b> {{ student_record.guardian_phone }}</td>
+            </tr>
+
+            <tr> <td>&nbsp;</td> </tr>
+          </table></td>
+
+        <tr>
+          <td > &nbsp; <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:500; font-size:16px;  border-bottom: 1px solid #ccc; border-top: 1px solid #ccc; padding-top: 5px; text-indent: 10px;" >Academic Information</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-top: 7px; padding-bottom: 3px; text-indent: 15px;"><b>Student ID:</b> {{ student_record.id }}</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-bottom: 3px; text-indent: 15px;"><b>Registration Date:</b> {{ student_record.registered }}</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-bottom: 3px; text-indent: 15px;"><b>Course:</b> {{ student_record.course }}</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-bottom: 3px; text-indent: 15px;"><b>Section:</b> {{ student_record.section }}</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-bottom: 3px; text-indent: 15px;"><b>Semester:</b> {{ student_record.semester }}</td>
+            </tr>
+
+            <tr>
+              <td style="font-family:Verdana, Geneva, sans-serif; font-weight:400; font-size:15px; padding-bottom: 3px; text-indent: 15px;"><b>Year Level:</b> {{ student_record.grade }}</td>
+            </tr>
+          </table></td>
+        </tr>
+      </table></td>
+    </tr>
+  </table>
+</body>
+</html>

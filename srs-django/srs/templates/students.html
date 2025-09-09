@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block page_title %}Students List{% endblock %}
+{% block breadcrumb %}Students List{% endblock %}
+
+{% block content %}
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-3">
+                    <div>
+                        <h4 class="card-title">Fourm University Students List</h4>
+                        <h6 class="card-subtitle">Overview of Registered Students</h6>
+                    </div>
+                    <div class="col-4">
+                        <input type="text" id="searchInput" class="form-control" placeholder="Search...">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Section</th>
+                                <th>Year Level</th>
+                                <th>ID</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% if records %}
+                            {% for record in records %}
+                            <tr>
+                                <td class="name-column">
+                                    <div class="d-flex align-items-center">
+                                        <img src="{{ record.photo.url }}" alt="" style="width: 45px; height: 45px; object-fit: cover;" class="rounded-circle"/>
+                                        <div class="ms-3">
+                                            <p class="fw-bold mb-1">{{ record.first_name }} {{ record.last_name }}</p>
+                                            <p class="email text-muted mb-0 custom-email">{{ record.email }}</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td >{{ record.course }}</td>
+                                <td>{{ record.section }}</td>
+                                <td>{{ record.grade }}</td>
+                                <td><a href="{% url 'record' record.id %}" class="record-id">{{ record.id }}</a></td>
+                            </tr>
+                            {% endfor %}
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="{% static 'assets/js/students.js' %}"></script>
+
+{% endblock %}

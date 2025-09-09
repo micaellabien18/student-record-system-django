@@ -1,0 +1,69 @@
+.counter-section i {
+    display:block;
+    margin:0 0 10px
+}
+
+.counter-section span.counter { 
+    font-size:40px;
+    color:#000;
+    line-height:60px;
+    display:block;
+    letter-spacing: 2px
+}
+
+.counter-title{
+    font-size:11px
+}
+
+.counter-icon {
+    top:25px;
+    position:relative
+} 
+
+.medium-icon {
+    font-size: 40px !important;
+    margin-bottom: 15px !important;
+    padding-top: 15px;
+}
+
+.small-icon {
+    font-size: 35px !important;
+    margin-bottom: 15px !important;
+    padding-top: 20px;
+}
+
+.custom-list-inline li {
+    margin-right: 5px;
+}
+
+.counter-section:nth-child(odd) .fa-female {
+    color: #0095c7;
+}
+
+.counter-section:nth-child(even) .fa-male {
+    color: #0095c7;
+}
+
+.counter-section .fa-users {
+    color: #0095c7;
+}
+
+.custom-circle {
+    color: #4b9dcb;
+}
+
+.custom-circle-f{
+    color: #afddec;
+}
+
+.custom-circle-s{
+    color: #4b9dcb;
+}
+
+.custom-circle-t{
+    color: #36b5e2;
+}
+
+.custom-circle-fo{
+    color: #0087b2;
+}

@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block page_title %}Dashboard{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+
+{% block content %}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+<link href="{% static 'assets/css/dashboard.css' %}" rel="stylesheet">
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body">
+                <section class="wow fadeIn animated" style="visibility: visible; animation-name: fadeIn;">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-4 col-sm-6 bottom-margin text-center counter-section wow fadeInUp sm-margin-bottom-ten animated" data-wow-duration="300ms" style="visibility: visible; animation-duration: 300ms; animation-name: fadeInUp;">
+                                <i class="fa fa-female medium-icon"></i>
+                                <span class="counter">{{ female_student_count }}</span>
+                                <h5>Female Students</h5>
+                            </div>
+
+                            <div class="col-md-4 col-sm-6 bottom-margin text-center counter-section wow fadeInUp sm-margin-bottom-ten animated" data-wow-duration="300ms" style="visibility: visible; animation-duration: 300ms; animation-name: fadeInUp;">
+                                <i class="fa fa-male medium-icon"></i>
+                                <span class="counter">{{ male_student_count }}</span>
+                                <h5>Male Students</h5>
+                            </div>
+
+                            <div class="col-md-4 col-sm-6 bottom-margin-small text-center counter-section wow fadeInUp sm-margin-bottom-ten animated" data-wow-duration="300ms" style="visibility: visible; animation-duration: 300ms; animation-name: fadeInUp;">
+                                <i class="fa fa-users small-icon"></i>
+                                <span class="counter">{{ all_student_count }}</span>
+                                <h5>All Students</h5>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex no-block">
+                    <div>
+                        <h5 class="card-title mb-0">Students in Each Course</h5>
+                    </div>
+                    <div class="ms-auto">
+                        <ul class="list-inline text-center font-12">
+                            <li><i class="fa fa-circle custom-circle"></i> Students</li>
+                        </ul>
+                    </div>
+                </div>
+                <canvas id="bar-chart" width="800" height="450"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card w-100" >
+            <div class="card-body">
+                <div class="d-flex mb-4 no-block">
+                    <h5 class="card-title mb-0 align-self-center">Year Level Distribution</h5>
+                </div>
+                <canvas id="doughnut-chart" width="800" height="450"></canvas>
+            </div>
+            <div class="text-center mt-3">
+                <div class="row">
+                    <div class="col">
+                        <ul class="list-unstyled font-12 custom-list-inline mb-2">
+                            <li class="d-inline-block mr-3"><i class="fa fa-circle custom-circle-f"></i> First Year</li>
+                        </ul>
+                    </div>
+
+                    <div class="col">
+                        <ul class="list-unstyled font-12 custom-list-inline mb-2">
+                            <li class="d-inline-block"><i class="fa fa-circle custom-circle-s"></i> Second Year</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col">
+                        <ul class="list-unstyled font-12 custom-list-inline mb-4">
+                            <li class="d-inline-block mr-3"><i class="fa fa-circle custom-circle-t"></i> Third Year</li>
+                        </ul>
+                    </div>
+
+                <div class="col">
+                    <ul class="list-unstyled font-12 custom-list-inline mb-4">
+                        <li class="d-inline-block"><i class="fa fa-circle custom-circle-fo"></i> Fourth Year</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var courseData = {{ course_counts|safe }};
+    console.log('Course Data:', courseData);
+
+    var extraSpacePercentage = 5;
+    var maxValue = Math.max(...Object.values(courseData));
+    var extraSpace = (extraSpacePercentage / 100) * maxValue;
+
+    new Chart(document.getElementById("bar-chart"), {
+        type: 'bar',
+        data: {
+            labels: Object.keys(courseData),
+            datasets: [{
+                label: "Number of Students",
+                backgroundColor: "#4b9dcb",
+                data: Object.values(courseData),
+            }]
+        },
+        options: {
+            legend: { display: false },
+            title: {
+                display: false,
+                text: 'Number of Students in Each Course'
+            },
+            scales: {
+                yAxes: [{
+                    ticks: {
+                        suggestedMin: 0,
+                        suggestedMax: maxValue + extraSpace,
+                    }
+                }]
+            }
+        }
+    });
+</script>
+
+
+<script>
+    var gradeLevelData = {{ year_level_counts|safe }};
+    new Chart(document.getElementById("doughnut-chart"), {
+        type: 'doughnut',
+        data: {
+            labels: Object.keys(gradeLevelData),
+            datasets: [{
+                label: "Number of Students",
+                backgroundColor: ["#afddec", "#4b9dcb", "#36b5e2", "#0087b2"],
+                data: Object.values(gradeLevelData),
+            }]
+        },
+        options: {
+            legend: { display: false },
+            title: {
+                display: false,
+                text: 'Grade Level Distribution'
+            }
+        }
+    });
+</script>
+
+{% endblock %}

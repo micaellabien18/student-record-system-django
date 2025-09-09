@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block page_title %}Add Students{% endblock %}
+{% block breadcrumb %}Add Students{% endblock %}
+
+{% block content %}
+
+<form class="form-horizontal form-material mx-2" method="POST" action="{% url 'add' %}" id="myform" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row">
+        <div class="col-lg-4 col-xlg-3 col-md-5">     
+            <div class="card">
+                <div class="card-body">
+                    <center class="mt-4">
+                        <img id="previewImage" src="{% static 'assets/images/person-icon.png' %}" class="img-circle" width="150" height="150" style="object-fit: cover;">
+                        <h4 class="card-title mt-2">Student's Photo</h4>
+                        <h6 class="card-subtitle">
+                            <a href="#" onclick="document.getElementById('fileInput').click(); return false;">Upload a Photo</a>
+                            <input type="file" id="fileInput" style="display: none;" name="photo" accept="image/*" onchange="previewFile()">
+                        </h6>
+                    </center>
+                </div>
+            </div>
+
+            <div class="card mt-n5">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="col-md-12">Email</label>
+                        <div class="col-md-12">
+                            {{ form.email }}
+                        </div>
+                    </div>
+                <div class="form-group">
+                    <label class="col-md-12">Home Address</label>
+                    <div class="col-md-12">
+                    {{ form.address }}
+                    </div>
+                </div> 
+                <div class="form-group">
+                    <label class="col-md-12">Phone Number</label>
+                    <div class="col-md-12">
+                        {{ form.phone }}
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-12">Gender</label>
+                    <div class="col-md-12">
+                        {{ form.gender }}
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-12">Birth Date</label>
+                    <div class="col-md-12">
+                        {{ form.birthday }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8 col-xlg-9 col-md-7">
+        <div class="card">
+            <div class="card-body">
+                <div class="form-group">
+                    <label class="col-md-12">First Name</label>
+                    <div class="col-md-12">
+                        {{ form.first_name }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-12">Last Name</label>
+                    <div class="col-md-12">
+                        {{ form.last_name }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-12">Course</label>
+                    <div class="col-md-12">
+                        {{ form.course }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-12">Section</label>
+                    <div class="col-md-12">
+                        {{ form.section }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-12">Semester</label>
+                    <div class="col-md-12">
+                        {{ form.semester }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-12">Year Level</label>
+                    <div class="col-md-12">
+                        {{ form.grade }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-12">Parent/Guardian Name</label>
+                    <div class="col-md-12">
+                        {{ form.guardian_name }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-12">Parent/Guardian Number</label>
+                    <div class="col-md-12">
+                        {{ form.guardian_phone }}
+                    </div>
+                </div>
+
+                <div class="col-md-12 mt-4">
+                    <button type="submit" class="btn btn-secondary custom-btn">Add Student</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="{% static 'assets/js/add.js' %}"></script>
+
+{% endblock %}
